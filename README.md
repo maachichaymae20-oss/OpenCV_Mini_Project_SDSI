@@ -34,6 +34,10 @@ OpenCV_Mini_Project_SDSI/
 │   └── coco.names
 │
 ├── results/                               # Sorties générées automatiquement
+│   ├── etape2_bgr_vs_rgb.png              # Étape 2 : BGR sans conversion vs RGB (main.py)
+│   ├── etape3_pretraitement_haar.png      # Étape 3 : gris, égalisation et histogrammes (main.py)
+│   ├── etape5_haar_seul.png               # Étape 5 : Haar Cascade seul sur 03_groupe_etudiants.jpg
+│   ├── etape6_yolo_avant_apres_nms.png    # Étape 6 : YOLOv4-tiny avant / après NMS
 │   ├── resultat_<image>.jpg               # Image annotée (visages Haar + objets YOLO)
 │   ├── comparaison_<image>.png            # Planche côte à côte Originale / Annotée (main.py)
 │   ├── experience_min_neighbors.png       # Comparaison minNeighbors = 3, 5, 8 (main.py)

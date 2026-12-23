@@ -66,6 +66,10 @@ OpenCV_Mini_Project_SDSI/
 │   └── coco.names                         # 80 noms de classes (1 classe par ligne)
 │
 ├── results/                               # Sorties générées automatiquement par main.py
+│   ├── etape2_bgr_vs_rgb.png              # Étape 2 : BGR sans conversion vs RGB
+│   ├── etape3_pretraitement_haar.png      # Étape 3 : gris, égalisation et histogrammes
+│   ├── etape5_haar_seul.png               # Étape 5 : Haar Cascade seul
+│   ├── etape6_yolo_avant_apres_nms.png    # Étape 6 : YOLOv4-tiny avant / après NMS
 │   ├── resultat_<nom_image>.jpg           # Image annotée (cadres + étiquettes)
 │   ├── comparaison_<nom_image>.png        # Planche Avant / Après en RGB (Matplotlib)
 │   ├── experience_min_neighbors.png       # Comparaison minNeighbors = 3, 5, 8 (étape 8)
@@ -172,6 +176,7 @@ Le script [main.py](main.py) suit exactement la même logique que [presentation_
 - **`dessiner_etiquette(img, texte, x, y, couleur, echelle=0.6)`** : calcule la taille du texte (`cv2.getTextSize`), recale l’étiquette pour qu’elle ne déborde jamais des bords, dessine un bandeau plein et le texte blanc anti-crénelé (`cv2.LINE_AA`).
 - **`annoter_combine(img_bgr, boites_visages, objets, palette_couleurs)`** : travaille sur une copie (`img_bgr.copy()`), adapte l’épaisseur et la taille de police à la hauteur de l’image, trace d’abord les objets YOLO puis les visages Haar en vert par-dessus.
 - **`sauvegarder_comparaison(...)`** : convertit les deux images BGR → RGB et enregistre une figure côte à côte à `150 dpi` puis appelle `plt.close(fig)`.
+- **`executer_demos_pedagogiques(...)`** : reproduit les étapes 2, 3, 5 et 6 du notebook sur `03_groupe_etudiants.jpg` (affichages console + `etape2_bgr_vs_rgb.png`, `etape3_pretraitement_haar.png`, `etape5_haar_seul.png`, `etape6_yolo_avant_apres_nms.png`).
 - **`executer_experience_min_neighbors(...)`** : reproduit l’étape 8 du notebook en testant `minNeighbors = [3, 5, 8]` sur `04_bureau_travail.jpg` et sauvegarde `results/experience_min_neighbors.png`.
 
 ### G. Orchestration et CLI

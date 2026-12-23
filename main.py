@@ -8,13 +8,16 @@ presentation_opencv_sdsi_classe.ipynb :
   2. Liste des images statiques (.jpg) présentes dans images/.
   3. Prétraitement adapté : niveaux de gris + égalisation d'histogramme (Haar),
      blob 4D 416x416 RGB normalisé [0, 1] (YOLOv4-tiny).
-  4. Détection de visages frontaux avec Haar Cascade (Viola-Jones, XML).
-  5. Détection multi-classes (80 catégories MS COCO) avec YOLOv4-tiny + NMS.
-  6. Annotation combinée (boîtes + étiquettes sans débordement) et sauvegarde
+  4. Figures pédagogiques identiques au notebook (étapes 2, 3, 5 et 6) sur
+     03_groupe_etudiants.jpg : BGR vs RGB, niveaux de gris/égalisation et
+     histogrammes, Haar Cascade seul, YOLOv4-tiny avant/après NMS.
+  5. Détection de visages frontaux avec Haar Cascade (Viola-Jones, XML).
+  6. Détection multi-classes (80 catégories MS COCO) avec YOLOv4-tiny + NMS.
+  7. Annotation combinée (boîtes + étiquettes sans débordement) et sauvegarde
      dans results/ (images annotées, planches Avant/Après, rapport JSON).
-  7. Expérience bonus (étape 8 du notebook) : impact de minNeighbors (3, 5, 8)
+  8. Expérience bonus (étape 8 du notebook) : impact de minNeighbors (3, 5, 8)
      sur les faux positifs de 04_bureau_travail.jpg.
-  8. Affichage optionnel des fenêtres OpenCV (--show).
+  9. Affichage optionnel des fenêtres OpenCV (--show).
 
 Aucune webcam, caméra en direct ni flux vidéo n'est utilisé.
 """
@@ -44,6 +47,10 @@ CHEMIN_HAAR_XML = DOSSIER_MODELES / "haarcascade_frontalface_default.xml"
 CHEMIN_YOLO_CFG = DOSSIER_MODELES / "yolov4-tiny.cfg"
 CHEMIN_YOLO_WEIGHTS = DOSSIER_MODELES / "yolov4-tiny.weights"
 CHEMIN_COCO_NAMES = DOSSIER_MODELES / "coco.names"
+
+# Image de démonstration pédagogique (étapes 2, 3, 5 et 6 du notebook)
+IMAGE_DEMO_PEDAGOGIQUE = "03_groupe_etudiants.jpg"
+PIXEL_DEMO_BGR_RGB = (300, 240)  # (py, px)
 
 # Hyperparamètres Haar Cascade (étape 5 du notebook)
 HAAR_SCALE_FACTOR = 1.1
@@ -319,6 +326,145 @@ def executer_experience_min_neighbors(chemin_image, classifieur_haar, chemin_sor
     return resultats
 
 
+def executer_demos_pedagogiques(
+    chemin_demo,
+    classifieur_haar,
+    reseau_yolo,
+    couches_sortie,
+    classes_coco,
+    palette_couleurs,
+    dossier_resultats,
+):
+    """Reproduit les étapes 2, 3, 5 et 6 du notebook (affichages + 4 figures PNG)."""
+    img_demo_bgr = cv2.imread(str(chemin_demo))
+    if img_demo_bgr is None:
+        raise ValueError(f"Impossible de lire l'image de démonstration : {chemin_demo}")
+
+    # --- Étape 2 : NumPy et BGR vs RGB ---
+    img_demo_rgb = cv2.cvtColor(img_demo_bgr, cv2.COLOR_BGR2RGB)
+    hauteur, largeur, canaux = img_demo_bgr.shape
+    py, px = PIXEL_DEMO_BGR_RGB
+    print(f"\n=== Étape 2 : Chargement d'image ({chemin_demo.name}) ===")
+    print(f"Type Python       : {type(img_demo_bgr)}")
+    print(f"Dimensions shape  : {img_demo_bgr.shape}  -> hauteur={hauteur}, largeur={largeur}, canaux={canaux}")
+    print(f"Type pixels       : {img_demo_bgr.dtype} (min={img_demo_bgr.min()}, max={img_demo_bgr.max()})")
+    print(f"Pixel ({py},{px}) BGR : {img_demo_bgr[py, px]} | RGB : {img_demo_rgb[py, px]}")
+
+    nom_etape2 = "etape2_bgr_vs_rgb.png"
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.5), dpi=150)
+    axes[0].imshow(img_demo_bgr)
+    axes[0].set_title("Sans conversion : BGR affiché comme RGB (couleurs inversées)")
+    axes[0].axis("off")
+
+    axes[1].imshow(img_demo_rgb)
+    axes[1].set_title("Avec cv2.cvtColor(..., COLOR_BGR2RGB) : couleurs réelles")
+    axes[1].axis("off")
+    plt.tight_layout()
+    fig.savefig(dossier_resultats / nom_etape2, bbox_inches="tight")
+    plt.close(fig)
+
+    # --- Étape 3 : Prétraitements Haar et YOLO ---
+    img_gris, img_egalisee = pretraiter_pour_haar(img_demo_bgr)
+    blob_demo = pretraiter_pour_yolo(img_demo_bgr)
+    print("\n=== Étape 3 : Prétraitement des images ===")
+    print(f"Image niveaux de gris : shape={img_gris.shape}, dtype={img_gris.dtype}")
+    print(
+        f"Blob YOLOv4-tiny      : shape={blob_demo.shape}, dtype={blob_demo.dtype}, "
+        f"min={blob_demo.min():.3f}, max={blob_demo.max():.3f}"
+    )
+
+    nom_etape3 = "etape3_pretraitement_haar.png"
+    fig, axes = plt.subplots(2, 2, figsize=(12, 7), dpi=150)
+    axes[0, 0].imshow(img_gris, cmap="gray")
+    axes[0, 0].set_title("Niveaux de gris (avant égalisation)")
+    axes[0, 0].axis("off")
+
+    axes[0, 1].imshow(img_egalisee, cmap="gray")
+    axes[0, 1].set_title("Après cv2.equalizeHist (contraste renforcé)")
+    axes[0, 1].axis("off")
+
+    axes[1, 0].hist(img_gris.ravel(), bins=64, range=(0, 256), color="steelblue")
+    axes[1, 0].set_title("Histogramme avant égalisation")
+    axes[1, 0].set_xlabel("Intensité (0–255)")
+    axes[1, 0].set_ylabel("Nb pixels")
+
+    axes[1, 1].hist(img_egalisee.ravel(), bins=64, range=(0, 256), color="darkorange")
+    axes[1, 1].set_title("Histogramme après égalisation")
+    axes[1, 1].set_xlabel("Intensité (0–255)")
+    plt.tight_layout()
+    fig.savefig(dossier_resultats / nom_etape3, bbox_inches="tight")
+    plt.close(fig)
+
+    # --- Étape 5 : Détection de visages (Haar Cascade seule) ---
+    boites_visages = detecter_visages(img_egalisee, classifieur_haar)
+    print("\n=== Étape 5 : Détection de visages (Haar Cascade seule) ===")
+    print(f"Visages détectés : {len(boites_visages)}")
+    for idx, (x, y, w, h) in enumerate(boites_visages, start=1):
+        print(f"  Visage #{idx} : x={x}, y={y}, largeur={w}, hauteur={h}")
+
+    visu_haar = img_demo_bgr.copy()
+    for (x, y, w, h) in boites_visages:
+        cv2.rectangle(visu_haar, (x, y), (x + w, y + h), COULEUR_VISAGE_BGR, 4)
+        cv2.putText(
+            visu_haar, "Visage (Haar)", (x, max(25, y - 10)),
+            cv2.FONT_HERSHEY_SIMPLEX, 0.85, COULEUR_VISAGE_BGR, 2, cv2.LINE_AA
+        )
+
+    nom_etape5 = "etape5_haar_seul.png"
+    fig = plt.figure(figsize=(10, 5.5), dpi=150)
+    plt.imshow(cv2.cvtColor(visu_haar, cv2.COLOR_BGR2RGB))
+    plt.title(f"Détection Haar Cascade seule : {len(boites_visages)} visage(s) détecté(s)")
+    plt.axis("off")
+    plt.tight_layout()
+    fig.savefig(dossier_resultats / nom_etape5, bbox_inches="tight")
+    plt.close(fig)
+
+    # --- Étape 6 : Détection d'objets (YOLOv4-tiny Avant / Après NMS) ---
+    objets_demo, boites_avant_nms = detecter_objets(
+        img_demo_bgr, reseau_yolo, couches_sortie, classes_coco
+    )
+    print("\n=== Étape 6 : Détection d'objets (YOLOv4-tiny + NMS) ===")
+    print(f"Boîtes candidates AVANT NMS : {len(boites_avant_nms)}")
+    print(f"Objets conservés  APRÈS NMS : {len(objets_demo)}")
+    for obj in objets_demo:
+        print(
+            f"  - {obj['classe_fr']} ({obj['classe_en']}) : "
+            f"{obj['confiance']*100:.1f}% | boite={obj['boite']}"
+        )
+
+    img_avant_nms = img_demo_bgr.copy()
+    for (x, y, bw, bh) in boites_avant_nms:
+        cv2.rectangle(img_avant_nms, (x, y), (x + bw, y + bh), (255, 100, 0), 2)
+
+    img_apres_nms = img_demo_bgr.copy()
+    for obj in objets_demo:
+        x, y, bw, bh = obj["boite"]
+        col = palette_couleurs[obj["id_classe"]]
+        cv2.rectangle(img_apres_nms, (x, y), (x + bw, y + bh), col, 3)
+        dessiner_etiquette(img_apres_nms, f"{obj['classe_fr']} {obj['confiance']*100:.1f}%", x, y, col, 0.7)
+
+    nom_etape6 = "etape6_yolo_avant_apres_nms.png"
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5), dpi=150)
+    axes[0].imshow(cv2.cvtColor(img_avant_nms, cv2.COLOR_BGR2RGB))
+    axes[0].set_title(f"AVANT NMS : {len(boites_avant_nms)} boîtes (doublons)")
+    axes[0].axis("off")
+
+    axes[1].imshow(cv2.cvtColor(img_apres_nms, cv2.COLOR_BGR2RGB))
+    axes[1].set_title(f"APRÈS NMS : {len(objets_demo)} objets uniques")
+    axes[1].axis("off")
+    plt.tight_layout()
+    fig.savefig(dossier_resultats / nom_etape6, bbox_inches="tight")
+    plt.close(fig)
+
+    return {
+        "image_demo": chemin_demo.name,
+        "etape2_bgr_vs_rgb": nom_etape2,
+        "etape3_pretraitement_haar": nom_etape3,
+        "etape5_haar_seul": nom_etape5,
+        "etape6_yolo_avant_apres_nms": nom_etape6,
+    }
+
+
 # ---------------------------------------------------------------------------
 # 7. PIPELINE PRINCIPAL
 # ---------------------------------------------------------------------------
@@ -336,8 +482,9 @@ def traiter_dossier_images(afficher_fenetres=False):
 
     print(f"OpenCV : {cv2.__version__}")
     print(f"Classes COCO chargées : {len(classes_coco)}")
-    print(f"Couches de sortie YOLO : {couches_sortie}")
-    print(f"{len(images_paths)} image(s) trouvée(s)\n")
+    print(f"10 premières classes  : {classes_coco[:10]}")
+    print(f"Couches de sortie YOLO: {couches_sortie}")
+    print(f"{len(images_paths)} image(s) trouvée(s)")
 
     rapport = {
         "opencv_version": cv2.__version__,
@@ -349,10 +496,25 @@ def traiter_dossier_images(afficher_fenetres=False):
             "yolo_seuil_confiance": SEUIL_CONFIANCE_YOLO,
             "yolo_seuil_nms_iou": SEUIL_NMS_IOU,
         },
+        "figures_pedagogiques": None,
         "images": [],
         "experience_min_neighbors": None,
     }
 
+    # Étapes 2, 3, 5 et 6 du notebook (figures pédagogiques sur l'image de démo)
+    chemin_demo = DOSSIER_IMAGES / IMAGE_DEMO_PEDAGOGIQUE
+    if chemin_demo.exists():
+        rapport["figures_pedagogiques"] = executer_demos_pedagogiques(
+            chemin_demo,
+            classifieur_haar,
+            reseau_yolo,
+            couches_sortie,
+            classes_coco,
+            palette_couleurs,
+            DOSSIER_RESULTATS,
+        )
+
+    print("\n=== Étape 7 : Pipeline complet sur les images de test ===")
     print(f"{'Image':<32} | {'Taille':<9} | {'Haar':<5} | {'YOLO':<5} | {'Avant NMS'}")
     print("-" * 74)
 
@@ -436,7 +598,7 @@ def traiter_dossier_images(afficher_fenetres=False):
             "resultats": res_mn,
             "fichier_comparaison": nom_exp,
         }
-        print(f"\n--- Expérience minNeighbors ({IMAGE_EXPERIENCE_MIN_NEIGHBORS}) ---")
+        print(f"\n=== Étape 8 : Expérience minNeighbors ({IMAGE_EXPERIENCE_MIN_NEIGHBORS}) ===")
         for mn, count in res_mn.items():
             print(f"  minNeighbors = {mn} -> {count} détection(s)")
         print(f"  Planche enregistrée : {nom_exp}")

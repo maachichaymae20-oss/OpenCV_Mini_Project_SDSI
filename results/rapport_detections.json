@@ -14,6 +14,13 @@
     "yolo_seuil_confiance": 0.4,
     "yolo_seuil_nms_iou": 0.4
   },
+  "figures_pedagogiques": {
+    "image_demo": "03_groupe_etudiants.jpg",
+    "etape2_bgr_vs_rgb": "etape2_bgr_vs_rgb.png",
+    "etape3_pretraitement_haar": "etape3_pretraitement_haar.png",
+    "etape5_haar_seul": "etape5_haar_seul.png",
+    "etape6_yolo_avant_apres_nms": "etape6_yolo_avant_apres_nms.png"
+  },
   "images": [
     {
       "fichier": "01_rue_chien_velo_voiture.jpg",
