@@ -1,6 +1,6 @@
 # OpenCV : Détection d’objets et détection de visages — Guide pédagogique (Master SDSI)
 
-Ce document accompagne le mini-projet exécutable situé dans [OpenCV_Mini_Project_SDSI](). Il regroupe la justification méthodologique, l’architecture du projet, les rappels Python/NumPy/OpenCV, **l’explication détaillée section par section** de [main.py](main.py), les **résultats expérimentaux réels** obtenus sur 5 images statiques, le guide d’installation (CPU uniquement) et la conclusion.
+Ce document accompagne le mini-projet exécutable situé dans [OpenCV_Mini_Project_SDSI](https://github.com/maachichaymae20-oss/OpenCV_Mini_Project_SDSI). Il regroupe la justification méthodologique, l’architecture du projet, les rappels Python/NumPy/OpenCV, **l’explication détaillée section par section** de [main.py](main.py), les **résultats expérimentaux réels** obtenus sur 5 images statiques, le guide d’installation (CPU uniquement) et la conclusion.
 
 > [!IMPORTANT]
 > **Règle respectée :** ce projet traite **uniquement des images statiques** (`.jpg`) stockées dans [images/](images/). Aucune webcam, caméra en direct ni flux vidéo n’est utilisé.
@@ -129,7 +129,8 @@ Le script [main.py](main.py) suit exactement la même logique que [presentation_
 - **`import cv2`, `import matplotlib`, `import numpy as np`** : vision par ordinateur, génération de figures comparatives PNG et calcul matriciel.
 - **`matplotlib.use("Agg")` puis `import matplotlib.pyplot as plt`** : active le backend non interactif *Agg* (génération de fichiers PNG sans interface graphique, évitant les conflits Qt/Tkinter avec OpenCV). Doit toujours être placé **avant** `import matplotlib.pyplot`.
 - **`DOSSIER_PROJET = Path(__file__).resolve().parent`** : permet de lancer `main.py` depuis n’importe quel répertoire courant tout en retrouvant `images/`, `models/` et `results/`.
-- **Hyperparamètres identiques au notebook** :
+- **Hyperparamètres et constantes identiques au notebook** :
+  - `IMAGE_DEMO_PEDAGOGIQUE = "03_groupe_etudiants.jpg"` et `PIXEL_DEMO_BGR_RGB = (300, 240)` : image et pixel `(y, x)` utilisés pour les figures pédagogiques des étapes 2, 3, 5 et 6.
   - `HAAR_SCALE_FACTOR = 1.1` : réduit l’image de 10 % à chaque niveau de la pyramide d’échelles.
   - `HAAR_MIN_NEIGHBORS = 5` : nombre minimal de rectangles voisins concordants pour valider un visage.
   - `HAAR_MIN_SIZE = (40, 40)` : ignore les candidats plus petits que `40×40` px.
@@ -181,7 +182,7 @@ Le script [main.py](main.py) suit exactement la même logique que [presentation_
 
 ### G. Orchestration et CLI
 
-- **`traiter_dossier_images(afficher_fenetres=False)`** : liste `sorted(DOSSIER_IMAGES.glob("*.jpg"))`, charge les modèles une seule fois, lit/écrit les images avec `cv2.imread` et `cv2.imwrite` (avec vérification d’erreur), affiche le tableau synthétique `Image | Taille | Haar | YOLO | Avant NMS` et le détail des détections, lance l’expérience `minNeighbors` si `04_bureau_travail.jpg` est présente, et enregistre `results/rapport_detections.json`.
+- **`traiter_dossier_images(afficher_fenetres=False)`** : liste `sorted(DOSSIER_IMAGES.glob("*.jpg"))`, charge les modèles une seule fois, affiche les informations générales (`OpenCV`, nombre de classes, 10 premières classes COCO, couches de sortie YOLO), exécute les **démonstrations pédagogiques** (`executer_demos_pedagogiques` : étapes 2, 3, 5 et 6), lit/écrit chaque image avec `cv2.imread` et `cv2.imwrite` (avec vérification d’erreur), affiche le tableau synthétique `Image | Taille | Haar | YOLO | Avant NMS` et le détail des détections, lance l’expérience `minNeighbors` si `04_bureau_travail.jpg` est présente, et enregistre `results/rapport_detections.json` (incluant `figures_pedagogiques`, `images` et `experience_min_neighbors`).
 - **`analyser_arguments()` et `if __name__ == "__main__":`** : gère l’option `--show` (fenêtres `cv2.imshow` / `cv2.waitKey(0)` / `cv2.destroyAllWindows()`).
 
 ---
@@ -190,7 +191,7 @@ Le script [main.py](main.py) suit exactement la même logique que [presentation_
 
 Toutes les expériences ont été exécutées sur **CPU uniquement** avec **OpenCV 4.14.0**, `scaleFactor=1.1`, `minNeighbors=5`, `minSize=(40, 40)`, `YOLO 416×416`, `seuil_confiance=0.40`, `NMS IoU=0.40`.
 
-#### Synthèse quantitative (issue de [rapport_detections.json](results/rapport_detections.json))
+### Synthèse quantitative (issue de [rapport_detections.json](results/rapport_detections.json))
 
 | Image | Résolution | Visages (Haar) | Boîtes avant NMS | Objets (YOLO) | Observations clés |
 | --- | --- | :---: | :---: | :---: | --- |
@@ -199,6 +200,18 @@ Toutes les expériences ont été exécutées sur **CPU uniquement** avec **Open
 | `03_groupe_etudiants.jpg` | 1344×756 | **4** | 25 | **13** | 4/4 visages parfaits (dont lunettes) + objets de bureau |
 | `04_bureau_travail.jpg` | 1152×864 | 4 (dont **3 FP**) | 12 | 5 | Cas d’école de faux positifs Haar (fenêtre, cou, plante) |
 | `05_match_football.jpg` | 548×342 | 1 (décalé) | 8 | 6 | Ballon `94.1%`, joueur + 4 spectateurs flous ; visage incliné |
+
+### Figures pédagogiques (étapes 2, 3, 5 et 6 — `03_groupe_etudiants.jpg`)
+
+````carousel
+![Étape 2 : BGR sans conversion vs RGB](results/etape2_bgr_vs_rgb.png)
+<!-- slide -->
+![Étape 3 : Niveaux de gris, égalisation d'histogramme et histogrammes](results/etape3_pretraitement_haar.png)
+<!-- slide -->
+![Étape 5 : Détection Haar Cascade seule (4 visages)](results/etape5_haar_seul.png)
+<!-- slide -->
+![Étape 6 : YOLOv4-tiny avant NMS (25 boîtes) vs après NMS (13 objets)](results/etape6_yolo_avant_apres_nms.png)
+````
 
 ### Planches comparatives Avant / Après
 
@@ -242,6 +255,8 @@ Toutes les expériences ont été exécutées sur **CPU uniquement** avec **Open
 
 Reproduite dans le notebook et dans `main.py` ([experience_min_neighbors.png](results/experience_min_neighbors.png)) :
 
+![Impact de minNeighbors sur les faux positifs (04_bureau_travail.jpg)](results/experience_min_neighbors.png)
+
 | Paramètre | Détections Haar (`04_bureau_travail.jpg`) | Effet observé |
 | :---: | :---: | --- |
 | `minNeighbors = 3` | 4 | Les 3 faux positifs sont présents |
@@ -274,7 +289,9 @@ matplotlib>=3.7.0
 > [!CAUTION]
 > **Piège réel vérifié :** installer `opencv-python` sans borne de version peut installer **OpenCV 5.x**, qui supprime `cv2.CascadeClassifier` et `cv2.dnn.readNetFromDarknet`. Garder la contrainte `opencv-python>=4.8.0,<5.0.0` dans [requirements.txt](requirements.txt) évite un crash immédiat !
 
-### 2. Commandes pas à pas sous Windows (PowerShell / CMD)
+### 2. Commandes pas à pas
+
+**Windows (PowerShell / CMD) :**
 
 ```powershell
 # Aller dans le dossier du projet
@@ -297,9 +314,20 @@ python main.py
 python main.py --show
 ```
 
+**Linux / macOS (Bash) :**
+
+```bash
+cd OpenCV_Mini_Project_SDSI
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python download_models.py
+python main.py
+```
+
 Pour le notebook Jupyter de référence :
 
-```powershell
+```bash
 pip install jupyter
 jupyter notebook presentation_opencv_sdsi_classe.ipynb
 ```
@@ -320,9 +348,9 @@ jupyter notebook presentation_opencv_sdsi_classe.ipynb
 ## 7. Conclusion : avantages, limites et améliorations possibles
 
 ### Avantages du projet
-- **Pédagogique et transparent** : met clairement en perspective une méthode classique (Haar Cascade) et un réseau profond (YOLOv4-tiny) dans un notebook structuré en 9 étapes et un script `main.py` synchronisé.
+- **Pédagogique et transparent** : met clairement en perspective une méthode classique (Haar Cascade) et un réseau profond (YOLOv4-tiny) dans un notebook structuré en 9 étapes et un script `main.py` entièrement synchronisé.
 - **Léger et portable** : fonctionne **100 % sur CPU**, sans GPU NVIDIA ni PyTorch/TensorFlow.
-- **Reproductible et prêt pour le jury** : modèles téléchargeables automatiquement, résultats enregistrés dans `results/` (images annotées, planches Avant/Après, expérience `minNeighbors` et rapport JSON).
+- **Reproductible et prêt pour le jury** : modèles téléchargeables automatiquement, résultats complets enregistrés dans `results/` (4 figures pédagogiques des étapes 2, 3, 5 et 6, images annotées, planches Avant/Après, expérience `minNeighbors` et rapport JSON).
 
 ### Limites principales
 - Haar Cascade produit facilement des faux positifs sur des décors contrastés et ne gère ni le profil ni l’occultation.
@@ -334,4 +362,3 @@ jupyter notebook presentation_opencv_sdsi_classe.ipynb
 2. **Détection d’objets plus récente** : **YOLOv8n / YOLOv11n ONNX**.
 3. **Prétraitement adaptatif** : **CLAHE** (`cv2.createCLAHE`).
 4. **Évaluation quantitative** : **Précision, Rappel, F1, mAP@0.5** sur un jeu de données annoté.
-

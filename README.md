@@ -4,17 +4,19 @@ Mini-projet pratique et pédagogique en **Python** et **OpenCV 4.x** fonctionnan
 
 ## Objectifs et contenu
 
-Le projet couvre les mêmes étapes dans le notebook de référence [`presentation_opencv_sdsi_classe.ipynb`](presentation_opencv_sdsi_classe.ipynb) et dans le script [`main.py`](main.py) :
+Le projet suit les mêmes étapes dans le notebook de référence [`presentation_opencv_sdsi_classe.ipynb`](presentation_opencv_sdsi_classe.ipynb) et dans le script [`main.py`](main.py) :
 
-1. Chargement d'images statiques (`.jpg`) depuis `images/` et représentation **NumPy (BGR vs RGB)**.
-2. **Prétraitement** adapté à chaque méthode :
+1. **Importations et chemins** (`images/`, `models/`, `results/`).
+2. **Chargement d'image** : représentation NumPy et comparaison **BGR vs RGB** (`etape2_bgr_vs_rgb.png`).
+3. **Prétraitement** adapté à chaque méthode (`etape3_pretraitement_haar.png`) :
    - **Haar Cascade** : niveaux de gris + égalisation d'histogramme (`cv2.equalizeHist`).
    - **YOLOv4-tiny** : blob 4D `(1, 3, 416, 416)` RGB normalisé dans `[0, 1]` (`swapRB=True`).
-3. Détection de **visages frontaux** avec **Haar Cascade** (Viola–Jones, `haarcascade_frontalface_default.xml`).
-4. Détection multi-classes (**80 catégories MS COCO**) avec **YOLOv4-tiny** (`cv2.dnn`, CPU).
-5. Filtrage par **seuil de confiance (`0.40`)** et **suppression non-maximale (NMS, IoU `0.40`)**.
-6. Annotation visuelle (rectangles + étiquettes sans débordement) et sauvegarde dans `results/`.
-7. **Expérience bonus (`minNeighbors`)** : comparaison `minNeighbors = 3, 5, 8` sur `04_bureau_travail.jpg` pour illustrer la réduction des faux positifs Haar Cascade.
+4. **Chargement des modèles préentraînés** sur CPU (`haarcascade_frontalface_default.xml`, `yolov4-tiny.cfg`, `yolov4-tiny.weights`, `coco.names`).
+5. **Détection de visages frontaux** avec **Haar Cascade** (`etape5_haar_seul.png`).
+6. **Détection multi-classes (80 catégories MS COCO)** avec **YOLOv4-tiny**, seuil de confiance (`0.40`) et **NMS (IoU `0.40`)** (`etape6_yolo_avant_apres_nms.png`).
+7. **Pipeline complet sur les 5 images `.jpg`** : annotation combinée, images annotées (`resultat_*.jpg`), planches Avant/Après (`comparaison_*.png`) et rapport JSON (`rapport_detections.json`).
+8. **Expérience bonus (`minNeighbors`)** : comparaison `minNeighbors = 3, 5, 8` sur `04_bureau_travail.jpg` (`experience_min_neighbors.png`).
+9. **Conclusion** : avantages, limites observées et pistes d'amélioration (YuNet, YOLOv8n/v11n ONNX, CLAHE, métriques quantitatives).
 
 ## Structure du projet
 
@@ -110,12 +112,16 @@ Les valeurs par défaut sont identiques dans `presentation_opencv_sdsi_classe.ip
 
 | Paramètre | Valeur | Rôle |
 | --- | :---: | --- |
+| `IMAGE_DEMO_PEDAGOGIQUE` | `"03_groupe_etudiants.jpg"` | Image utilisée pour les figures des étapes 2, 3, 5 et 6 |
+| `PIXEL_DEMO_BGR_RGB` | `(300, 240)` | Coordonnées `(y, x)` du pixel affiché en BGR vs RGB (étape 2) |
 | `HAAR_SCALE_FACTOR` | `1.1` | Facteur de réduction de l'échelle à chaque passe Haar |
 | `HAAR_MIN_NEIGHBORS` | `5` | Nombre minimal de rectangles voisins pour valider un visage |
 | `HAAR_MIN_SIZE` | `(40, 40)` | Taille minimale d'un visage détecté (px) |
 | `YOLO_TAILLE_ENTREE` | `(416, 416)` | Résolution d'entrée du réseau YOLOv4-tiny |
 | `SEUIL_CONFIANCE_YOLO` | `0.40` | Seuil minimal de confiance par classe |
 | `SEUIL_NMS_IOU` | `0.40` | Seuil IoU pour la suppression non-maximale (NMS) |
+| `IMAGE_EXPERIENCE_MIN_NEIGHBORS` | `"04_bureau_travail.jpg"` | Image utilisée pour l'expérience bonus de l'étape 8 |
+| `VALEURS_MIN_NEIGHBORS` | `[3, 5, 8]` | Valeurs testées pour illustrer la réduction des faux positifs |
 
 ## Sources des modèles et images
 
