@@ -20,48 +20,43 @@
       "largeur": 768,
       "hauteur": 576,
       "canaux": 3,
-      "duree_haar_ms": 119.0,
-      "duree_yolo_ms": 627.3,
-      "duree_totale_ms": 2727.9,
       "nb_visages": 0,
+      "nb_boites_avant_nms": 5,
       "nb_objets": 3,
       "visages": [],
       "objets": [
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "dog",
           "classe_fr": "chien",
           "id_classe": 16,
           "confiance": 0.8704,
           "boite": [
             137,
-            205,
+            206,
             182,
             336
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "truck",
           "classe_fr": "camion",
           "id_classe": 7,
           "confiance": 0.8148,
           "boite": [
             464,
-            79,
-            239,
+            80,
+            240,
             91
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "bicycle",
           "classe_fr": "velo",
           "id_classe": 1,
           "confiance": 0.606,
           "boite": [
-            71,
-            99,
+            72,
+            100,
             505,
             379
           ]
@@ -75,49 +70,44 @@
       "largeur": 640,
       "hauteur": 424,
       "canaux": 3,
-      "duree_haar_ms": 70.8,
-      "duree_yolo_ms": 72.5,
-      "duree_totale_ms": 1486.5,
       "nb_visages": 0,
+      "nb_boites_avant_nms": 4,
       "nb_objets": 3,
       "visages": [],
       "objets": [
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.9942,
           "boite": [
             191,
-            92,
-            82,
+            93,
+            83,
             285
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "dog",
           "classe_fr": "chien",
           "id_classe": 16,
           "confiance": 0.985,
           "boite": [
-            62,
-            260,
-            137,
+            63,
+            261,
+            138,
             89
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "horse",
           "classe_fr": "cheval",
           "id_classe": 17,
           "confiance": 0.7792,
           "boite": [
-            400,
-            130,
-            203,
+            401,
+            131,
+            204,
             208
           ]
         }
@@ -130,86 +120,61 @@
       "largeur": 1344,
       "hauteur": 756,
       "canaux": 3,
-      "duree_haar_ms": 206.7,
-      "duree_yolo_ms": 77.8,
-      "duree_totale_ms": 1973.7,
       "nb_visages": 4,
+      "nb_boites_avant_nms": 25,
       "nb_objets": 13,
       "visages": [
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            1014,
-            234,
-            127,
-            127
-          ]
-        },
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            197,
-            251,
-            102,
-            102
-          ]
-        },
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            473,
-            232,
-            111,
-            111
-          ]
-        },
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            744,
-            252,
-            115,
-            115
-          ]
-        }
+        [
+          473,
+          232,
+          111,
+          111
+        ],
+        [
+          1014,
+          234,
+          127,
+          127
+        ],
+        [
+          197,
+          251,
+          102,
+          102
+        ],
+        [
+          744,
+          252,
+          115,
+          115
+        ]
       ],
       "objets": [
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "pottedplant",
           "classe_fr": "plante",
           "id_classe": 58,
           "confiance": 0.9946,
           "boite": [
-            287,
-            112,
+            288,
+            113,
             181,
             194
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.9901,
           "boite": [
             954,
-            190,
-            334,
+            191,
+            335,
             485
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "laptop",
           "classe_fr": "pc portable",
           "id_classe": 63,
@@ -218,11 +183,10 @@
             790,
             531,
             308,
-            176
+            177
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
@@ -230,77 +194,71 @@
           "boite": [
             652,
             222,
-            298,
-            378
+            299,
+            379
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.956,
           "boite": [
-            372,
+            373,
             190,
-            299,
-            396
+            300,
+            397
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.9508,
           "boite": [
             75,
-            221,
-            282,
+            222,
+            283,
             389
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "laptop",
           "classe_fr": "pc portable",
           "id_classe": 63,
           "confiance": 0.9169,
           "boite": [
-            296,
-            494,
+            297,
+            495,
             254,
-            141
+            142
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "bottle",
           "classe_fr": "bouteille",
           "id_classe": 39,
           "confiance": 0.9146,
           "boite": [
-            1137,
-            527,
-            79,
+            1138,
+            528,
+            80,
             193
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "pottedplant",
           "classe_fr": "plante",
           "id_classe": 58,
           "confiance": 0.8449,
           "boite": [
-            641,
-            170,
-            85,
+            642,
+            171,
+            86,
             109
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "chair",
           "classe_fr": "chaise",
           "id_classe": 56,
@@ -308,45 +266,42 @@
           "boite": [
             17,
             469,
-            76,
+            77,
             144
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "chair",
           "classe_fr": "chaise",
           "id_classe": 56,
           "confiance": 0.7008,
           "boite": [
-            343,
-            326,
+            344,
+            327,
             69,
-            135
+            136
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "cup",
           "classe_fr": "tasse",
           "id_classe": 41,
           "confiance": 0.6618,
           "boite": [
             573,
-            579,
-            82,
+            580,
+            83,
             81
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "chair",
           "classe_fr": "chaise",
           "id_classe": 56,
           "confiance": 0.6033,
           "boite": [
-            1146,
-            297,
+            1147,
+            298,
             106,
             59
           ]
@@ -360,73 +315,49 @@
       "largeur": 1152,
       "hauteur": 864,
       "canaux": 3,
-      "duree_haar_ms": 179.4,
-      "duree_yolo_ms": 50.4,
-      "duree_totale_ms": 2321.9,
       "nb_visages": 4,
+      "nb_boites_avant_nms": 12,
       "nb_objets": 5,
       "visages": [
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            79,
-            58,
-            301,
-            301
-          ]
-        },
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            565,
-            155,
-            178,
-            178
-          ]
-        },
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            601,
-            319,
-            71,
-            71
-          ]
-        },
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            9,
-            534,
-            119,
-            119
-          ]
-        }
+        [
+          79,
+          58,
+          301,
+          301
+        ],
+        [
+          565,
+          155,
+          178,
+          178
+        ],
+        [
+          601,
+          319,
+          71,
+          71
+        ],
+        [
+          9,
+          534,
+          119,
+          119
+        ]
       ],
       "objets": [
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.9765,
           "boite": [
-            412,
-            40,
+            413,
+            41,
             571,
             791
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "laptop",
           "classe_fr": "pc portable",
           "id_classe": 63,
@@ -439,41 +370,38 @@
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "pottedplant",
           "classe_fr": "plante",
           "id_classe": 58,
           "confiance": 0.8937,
           "boite": [
-            1,
+            2,
             595,
-            113,
+            114,
             178
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "pottedplant",
           "classe_fr": "plante",
           "id_classe": 58,
           "confiance": 0.49,
           "boite": [
             0,
-            399,
+            400,
             55,
             234
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "book",
           "classe_fr": "livre",
           "id_classe": 73,
           "confiance": 0.4467,
           "boite": [
             1049,
-            484,
-            46,
+            485,
+            47,
             71
           ]
         }
@@ -486,100 +414,87 @@
       "largeur": 548,
       "hauteur": 342,
       "canaux": 3,
-      "duree_haar_ms": 47.4,
-      "duree_yolo_ms": 71.4,
-      "duree_totale_ms": 1283.8,
       "nb_visages": 1,
+      "nb_boites_avant_nms": 8,
       "nb_objets": 6,
       "visages": [
-        {
-          "methode": "Haar Cascade",
-          "classe": "visage",
-          "confiance": null,
-          "boite": [
-            244,
-            62,
-            85,
-            85
-          ]
-        }
+        [
+          244,
+          62,
+          85,
+          85
+        ]
       ],
       "objets": [
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "sports ball",
           "classe_fr": "ballon",
           "id_classe": 32,
           "confiance": 0.9412,
           "boite": [
-            337,
+            338,
             288,
             51,
             50
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.624,
           "boite": [
             4,
-            205,
-            52,
-            55
+            206,
+            53,
+            56
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.5896,
           "boite": [
             180,
-            209,
+            210,
             46,
             49
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.56,
           "boite": [
             67,
-            52,
-            337,
+            53,
+            338,
             245
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.4945,
           "boite": [
             163,
-            61,
-            41,
+            62,
+            42,
             53
           ]
         },
         {
-          "methode": "YOLOv4-tiny",
           "classe_en": "person",
           "classe_fr": "personne",
           "id_classe": 0,
           "confiance": 0.4697,
           "boite": [
             434,
-            61,
-            35,
+            62,
+            36,
             39
           ]
         }
@@ -587,5 +502,14 @@
       "fichier_resultat": "resultat_05_match_football.jpg",
       "fichier_comparaison": "comparaison_05_match_football.png"
     }
-  ]
+  ],
+  "experience_min_neighbors": {
+    "image": "04_bureau_travail.jpg",
+    "resultats": {
+      "3": 4,
+      "5": 4,
+      "8": 2
+    },
+    "fichier_comparaison": "experience_min_neighbors.png"
+  }
 }
